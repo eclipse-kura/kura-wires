@@ -48,7 +48,7 @@ public class UserStoreAccessTest extends AbstractRequestHandlerTest {
     private Map<String, Object> userStorePropertiesBeforeRequest;
 
     public UserStoreAccessTest() {
-        super(new RestTransport("wire/v1"));
+        super(new RestTransport("wire/v1").withReadinessProbePath("/drivers/pids"));
     }
 
     /*
