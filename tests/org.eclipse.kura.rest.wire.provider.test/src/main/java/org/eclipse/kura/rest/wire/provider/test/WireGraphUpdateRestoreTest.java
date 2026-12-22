@@ -122,7 +122,9 @@ public class WireGraphUpdateRestoreTest {
                 component(FILTER, REGEX_FILTER_FACTORY_PID, filterConfiguration(1), 1, 1),
                 component(EXTRA_FIFO, FIFO_FACTORY_PID, Collections.singletonMap("queue.capacity", "many"), 1, 1)));
 
-        thenTheUpdateFailsWith(KuraErrorCode.CONFIGURATION_ATTRIBUTE_INVALID.name());
+        thenTheUpdateFailsWith(KuraErrorCode.BAD_REQUEST.name());
+        thenTheFailureReports(EXTRA_FIFO);
+        thenTheFailureReports("queue.capacity");
         thenTheGraphIsUnchanged();
         thenComponentIsRestored(LOGGER, "log.verbosity", "VERBOSE");
         thenComponentIsRestored(ASSET, "driver.pid", DRIVER);
@@ -224,6 +226,12 @@ public class WireGraphUpdateRestoreTest {
     private void thenTheUpdateFailsWith(final String code) {
         assertNotNull("the wire graph update did not fail", this.occurredException);
         assertEquals(code, this.occurredException.getCode().name());
+    }
+
+    private void thenTheFailureReports(final String text) {
+        assertTrue(
+                this.occurredException.getMessage(),
+                this.occurredException.getMessage().contains(text));
     }
 
     private void thenTheGraphIsUnchanged() throws KuraException {
