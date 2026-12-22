@@ -1173,7 +1173,8 @@ public class WireGraphRestServiceTest extends AbstractRequestHandlerTest {
 
     @Parameterized.Parameters
     public static Collection<Transport> transports() {
-        return Arrays.asList(new RestTransport("wire/v1"), new MqttTransport("WIRE-V1"));
+        return Arrays.asList(
+                new RestTransport("wire/v1").withReadinessProbePath("/drivers/pids"), new MqttTransport("WIRE-V1"));
     }
 
     public WireGraphRestServiceTest(final Transport transport)
